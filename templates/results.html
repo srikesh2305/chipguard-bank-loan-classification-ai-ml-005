@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CHIPGUARD - Prediction Results</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef3fb;color:#222;margin:0}
+.wrap{max-width:1050px;margin:36px auto;background:#fff;border-radius:14px;padding:30px 36px}
+h1{color:#0f2040}.stats{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0}
+.stat{background:#0f2040;color:#fff;border-radius:10px;padding:16px 22px;min-width:150px}
+.stat b{font-size:26px;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#0f2040;color:#fff;padding:9px}td{border-bottom:1px solid #ddd;padding:8px;text-align:center}
+tr.high{background:#fff3d6;font-weight:bold}
+a.btn{display:inline-block;background:#f5a623;color:#222;text-decoration:none;font-weight:bold;padding:11px 20px;border-radius:8px;margin:16px 10px 0 0}
+</style></head><body><div class="wrap">
+<h1>CHIPGUARD Prediction Results</h1>
+<p>Model: <b>{{ model_name }}</b>. High-priority rows (probability &ge; 0.70) are highlighted for the targeted campaign.</p>
+<div class="stats">
+<div class="stat"><b>{{ summary.total }}</b>Customers scored</div>
+<div class="stat"><b>{{ summary.predicted_yes }}</b>Predicted to accept</div>
+<div class="stat"><b>{{ summary.high_priority }}</b>High priority (&ge;0.70)</div>
+<div class="stat"><b>{{ summary.mean_probability }}</b>Mean probability</div>
+</div>
+<table><tr><th>#</th><th>Age</th><th>Income</th><th>CCAvg</th><th>Education</th><th>Probability</th><th>Prediction</th><th>Priority</th></tr>
+{% for r in rows %}<tr class="{{ 'high' if r.priority=='High' else '' }}">
+<td>{{ r.row }}</td><td>{{ r.Age }}</td><td>{{ r.Income }}</td><td>{{ r.CCAvg }}</td>
+<td>{{ r.Education }}</td><td>{{ '%.3f'|format(r.probability) }}</td>
+<td>{{ r.prediction_label }}</td><td>{{ r.priority }}</td></tr>{% endfor %}
+</table>
+<a class="btn" href="/download/{{ token }}/csv">Download Predictions CSV</a>
+<a class="btn" href="/download/{{ token }}/html">Download HTML Report</a>
+<a class="btn" href="/download/{{ token }}/txt">Download Text Report</a>
+<a class="btn" href="/">Score Another File</a>
+</div></body></html>
